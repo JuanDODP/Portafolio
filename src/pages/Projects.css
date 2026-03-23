@@ -1,0 +1,103 @@
+/* ─── Projects Page ────────────────────────────────────────────────────────── */
+
+.projects {
+  min-height: calc(100vh - 72px);
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Encabezado ──────────────────────────────────────────────────────────── */
+
+.projects__header {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  /* Separador inferior sutil */
+  border-bottom: 1px solid var(--border);
+}
+
+.projects__eyebrow {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.projects__heading {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+}
+
+.projects__lead {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+/* ── Grid de tarjetas ────────────────────────────────────────────────────── */
+
+.projects__grid-section {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.projects__grid {
+  list-style: none;
+  display: grid;
+
+  /* Mobile: 1 columna */
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+/* Tablet: 2 columnas */
+@media (min-width: 640px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 3 columnas */
+@media (min-width: 1024px) {
+  .projects__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+/* ── Responsive: padding de sección ─────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .projects__header,
+  .projects__grid-section {
+    padding-inline: var(--space-lg);
+  }
+
+  .projects__header {
+    padding-top: var(--space-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .projects__header,
+  .projects__grid-section {
+    padding-inline: var(--space-md);
+  }
+}

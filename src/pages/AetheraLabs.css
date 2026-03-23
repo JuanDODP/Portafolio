@@ -1,0 +1,233 @@
+/* ─── AetheraLabs — Modo Oscuro Exclusivo ──────────────────────────────────── */
+
+/*
+ * Variables CSS locales a .labs — sobrescriben el sistema global
+ * sin afectar a ninguna otra página.
+ *
+ * Acento: #AAFF00 (lima eléctrico) — exclusivo de esta página.
+ */
+.labs {
+  --labs-bg:           #080909;
+  --labs-surface:      #0d0e0f;
+  --labs-border:       rgba(255, 255, 255, 0.055);
+  --labs-text:         #d4d4d8;
+  --labs-text-muted:   rgba(212, 212, 216, 0.42);
+  --labs-accent:       #aaff00;       /* lima eléctrico — EXCLUSIVO de Labs */
+  --labs-accent-dim:   rgba(170, 255, 0, 0.10);
+  --labs-accent-glow:  rgba(170, 255, 0, 0.18);
+
+  position: relative;
+  min-height: calc(100vh - 72px);
+  background: var(--labs-bg);
+  color: var(--labs-text);
+  overflow: hidden;
+}
+
+/* ── Textura de fondo — grid tecnológica ─────────────────────────────────── */
+
+.labs__grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image:
+    linear-gradient(rgba(170, 255, 0, 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(170, 255, 0, 0.6) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 20%, transparent 75%);
+}
+
+/* ─── Encabezado ───────────────────────────────────────────────────────────── */
+
+.labs__header {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.labs__eyebrow {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--labs-accent);
+  opacity: 0.7;
+}
+
+/* Título — dos líneas, la segunda en acento */
+.labs__heading-group {
+  overflow: hidden; /* recorta cualquier overflow de la animación de entrada */
+}
+
+.labs__heading {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 9vw, 112px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  display: flex;
+  flex-direction: column;
+}
+
+.labs__heading-line {
+  display: block;
+  color: #f0ede6;
+}
+
+.labs__heading-line--accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.92em;
+  color: var(--labs-accent);
+  letter-spacing: -0.01em;
+}
+
+.labs__lead {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 300;
+  color: var(--labs-text-muted);
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+/* Divisor: línea + contador */
+.labs__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+.labs__divider-line {
+  flex: 1;
+  max-width: 64px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--labs-accent),
+    transparent
+  );
+  opacity: 0.4;
+}
+
+.labs__divider-count {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--labs-text-muted);
+}
+
+/* ─── Grid de tarjetas ─────────────────────────────────────────────────────── */
+
+.labs__grid-section {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-xl) var(--space-xl);
+}
+
+.labs__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+/* Tablet: 2 columnas */
+@media (min-width: 640px) {
+  .labs__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 3 columnas */
+@media (min-width: 1024px) {
+  .labs__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ─── Footer de página ─────────────────────────────────────────────────────── */
+
+.labs__page-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+  border-top: 1px solid var(--labs-border);
+  text-align: center;
+  margin-top: var(--space-lg);
+}
+
+.labs__page-footer-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--labs-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.labs__page-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--labs-accent);
+  text-decoration: none;
+  padding: 12px 32px;
+  border: 1px solid rgba(170, 255, 0, 0.28);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.labs__page-footer-cta:hover {
+  background: var(--labs-accent-dim);
+  color: #f0ede6;
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .labs__header,
+  .labs__grid-section {
+    padding-inline: var(--space-lg);
+  }
+
+  .labs__header {
+    padding-top: var(--space-xl);
+  }
+
+  .labs__page-footer {
+    padding-inline: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .labs__header,
+  .labs__grid-section,
+  .labs__page-footer {
+    padding-inline: var(--space-md);
+  }
+}

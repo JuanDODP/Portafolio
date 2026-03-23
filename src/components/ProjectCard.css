@@ -1,0 +1,163 @@
+/* ─── ProjectCard ──────────────────────────────────────────────────────────── */
+
+/*
+ * --card-accent se inyecta como inline style desde ProjectCard.tsx.
+ * Todos los efectos de color dinámico (borde, brillo, glow) lo consumen.
+ */
+.project-card {
+  --card-accent: #ffffff; /* fallback; el componente siempre lo sobreescribe */
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #0d0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+
+  /* Transición suave para escala, borde y sombra */
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.38s ease,
+    box-shadow 0.38s ease;
+
+  /* Garantiza que el overflow durante scale no cause scroll */
+  will-change: transform;
+}
+
+/* ── Hover ───────────────────────────────────────────────────────────────── */
+
+.project-card:hover {
+  transform: scale(1.02);
+  border-color: var(--card-accent);
+  box-shadow:
+    0 0 0 1px var(--card-accent),
+    0 24px 56px rgba(0, 0, 0, 0.35),
+    0 0 80px color-mix(in srgb, var(--card-accent) 18%, transparent);
+}
+
+/* ── Media / Imagen ──────────────────────────────────────────────────────── */
+
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #080809;
+}
+
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.04);
+}
+
+/* Placeholder cuando no hay imageUrl */
+.project-card__placeholder {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #080809;
+}
+
+/*
+ * Glow radial con el color de acento del proyecto.
+ * Crea identidad visual única para cada tarjeta.
+ */
+.project-card__placeholder-glow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 60% at 35% 55%,
+    var(--card-accent),
+    transparent 65%
+  );
+  opacity: 0.14;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-card__placeholder-glow {
+  opacity: 0.26;
+}
+
+/* Línea de acento superior — identifica el proyecto de un vistazo */
+.project-card__top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-accent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-card:hover .project-card__top-accent {
+  opacity: 1;
+}
+
+/* ── Cuerpo ──────────────────────────────────────────────────────────────── */
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  flex: 1;
+}
+
+.project-card__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: #f0ede6;           /* texto claro sobre tarjeta oscura */
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.project-card__description {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(240, 237, 230, 0.5);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  flex: 1;
+}
+
+/* ── Tech tags ───────────────────────────────────────────────────────────── */
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin-top: 4px;
+}
+
+.project-card__tag {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(240, 237, 230, 0.35);
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  line-height: 1;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover .project-card__tag {
+  color: rgba(240, 237, 230, 0.6);
+  border-color: rgba(255, 255, 255, 0.14);
+}

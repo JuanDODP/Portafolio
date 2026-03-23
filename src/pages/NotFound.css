@@ -1,0 +1,114 @@
+/* ─── 404 — Not Found ──────────────────────────────────────────────────────── */
+
+.nf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 72px);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Reutiliza el grain del sistema de diseño */
+.nf__grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.016;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.nf__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  max-width: 480px;
+}
+
+/* ─── Código 404 ───────────────────────────────────────────────────────────── */
+
+.nf__code {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(120px, 18vw, 200px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 24, 39, 0.07);
+  user-select: none;
+}
+
+.nf__rule {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent) 40%, transparent);
+  opacity: 0.5;
+}
+
+/* ─── Texto ────────────────────────────────────────────────────────────────── */
+
+.nf__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 40px);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.nf__desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-subtle);
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+}
+
+/* ─── Botón ────────────────────────────────────────────────────────────────── */
+
+.nf__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  padding: 12px var(--space-lg);
+  border: 1px solid var(--border);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.nf__back:hover {
+  color: var(--text-primary);
+  border-color: rgba(184, 149, 106, 0.3);
+  background: var(--accent-dim);
+}
+
+.nf__back-arrow {
+  font-family: var(--font-body);
+  font-size: 14px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.nf__back:hover .nf__back-arrow {
+  transform: translateX(-4px);
+}

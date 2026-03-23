@@ -1,0 +1,278 @@
+/* ─── Contact Page ─────────────────────────────────────────────────────────── */
+
+/*
+ * overflow: hidden previene el desplazamiento vertical temporal que genera
+ * GSAP al iniciar desde y: 20-30 en la animación de entrada.
+ */
+.contact {
+  min-height: calc(100vh - 72px);
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ── Layout de dos columnas ──────────────────────────────────────────────── */
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-2xl);
+  align-items: start;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+/* ─── Columna izquierda: Info ──────────────────────────────────────────────── */
+
+.contact__info {
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+  position: sticky;
+  top: calc(72px + var(--space-xl)); /* queda fija al hacer scroll del form */
+}
+
+/* Acento visual — línea vertical con degradado en los extremos */
+.contact__info-line {
+  width: 1.5px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--accent-warm) 20%,
+    var(--accent-warm) 80%,
+    transparent 100%
+  );
+  border-radius: 1px;
+  min-height: 120px;
+}
+
+.contact__info-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.contact__heading {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+}
+
+.contact__lead {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 300px;
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.25s ease;
+}
+
+/* Underline animada en el email */
+.contact__email::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-warm);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact__email:hover {
+  color: var(--text-primary);
+}
+
+.contact__email:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ─── Columna derecha: Formulario ──────────────────────────────────────────── */
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── Campos ──────────────────────────────────────────────────────────────── */
+
+/*
+ * padding-top: 28px reserva espacio para el label flotante.
+ * El label, posicionado absolutamente a top: 28px, arranca a nivel del input
+ * y GSAP lo anima hacia arriba (y: -24) al hacer focus.
+ */
+.contact__field {
+  position: relative;
+  padding-top: 28px;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.10);
+}
+
+/* Label flotante — actúa como placeholder */
+.contact__label {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(17, 24, 39, 0.44);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+
+  /*
+   * transform-origin: left center asegura que al reducir escala (scale: 0.78)
+   * el label se ancle a su borde izquierdo, sin desplazamiento lateral.
+   */
+  transform-origin: left center;
+
+  /* Preparado para las transformaciones de GSAP */
+  will-change: transform, color;
+}
+
+/* Input base */
+.contact__input {
+  display: block;
+  width: 100%;
+  padding: 6px 0 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+  line-height: 1.4;
+}
+
+.contact__input::placeholder {
+  color: transparent; /* oculto: el label hace de placeholder */
+}
+
+/* Textarea */
+.contact__textarea {
+  resize: none;
+  min-height: 130px;
+  padding-top: 8px;
+  line-height: 1.65;
+}
+
+.contact__field--textarea {
+  /* El label del textarea arranca también a top: 28px */
+}
+
+/*
+ * Línea de acento animada.
+ * Se posiciona sobre el border-bottom del .contact__field.
+ * GSAP la anima desde scaleX: 0 → scaleX: 1 al hacer focus.
+ * Su height (2px) crea el efecto de "engrose" sobre la línea base (1px).
+ */
+.contact__field-line {
+  position: absolute;
+  bottom: -1px;          /* solapa el border-bottom del campo */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00D4FF;   /* cian vibrante — color de foco */
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ── Botón de envío ──────────────────────────────────────────────────────── */
+
+/*
+ * Fondo inicialmente transparente. GSAP lo rellena en hover
+ * con backgroundColor: #00D4FF y cambia el color del texto.
+ */
+.contact__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 14px 40px;
+  margin-top: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid rgba(17, 24, 39, 0.22);
+  cursor: pointer;
+  border-radius: 0;
+  will-change: transform, background-color, color;
+  /* Sin transition aquí — GSAP controla la interpolación */
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .contact__inner {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-xl);
+  }
+}
+
+/* Colapso a una sola columna en móvil / tablet pequeña */
+@media (max-width: 700px) {
+  .contact__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .contact {
+    align-items: flex-start;
+    padding-top: var(--space-xl);
+  }
+
+  .contact__info {
+    position: static; /* sin sticky en móvil */
+  }
+
+  .contact__info-line {
+    min-height: 80px;
+  }
+
+  .contact__submit {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__inner {
+    padding-inline: var(--space-md);
+  }
+}
